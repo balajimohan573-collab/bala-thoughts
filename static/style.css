@@ -1,0 +1,188 @@
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: bisque;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    
+	background: radial-gradient(ellipse at center, rgba(127,0,173,0.6) 0%,
+  rgba(0,0,0,0.8) 60%, 
+  rgba(0,0,0,1) 90%), 
+  url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/31787/stars.jpg);
+	background-size: cover;
+	z-index:-5;
+	color: white;
+	overflow: auto;
+	font-family: 'Monoton', monospace;
+	font-size: 2em;
+    s
+}
+
+
+
+h1 {
+    color: lightgray;;
+    border: 5px solid rgba(192, 192, 192, 0.5);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow:0 0 25px snow;
+}
+
+form {
+    margin-bottom: 30px;
+    height: 60px;
+    font-size: larger;
+}
+
+input[type="file"] {
+    margin: 10px;
+}
+
+button {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    height: 40px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+/* Portfolio grid */
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+        "b1 b1 b1"
+        "b2 b2 b2"
+        "b3 b3 b3"
+        "b4 b4 b4"
+        "p1 p2 p3";
+    gap: 20px;
+    justify-items: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Header */
+.box1 {
+    grid-area: b1;
+    animation-name: balaji;
+    animation-duration: 2s;
+}
+.box1:hover{
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
+
+/* Image */
+.box2 img {
+
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
+}
+.box8{
+    
+    display: flex;
+    justify-content: center; 
+    transition: all 0.3s ease;  
+}
+.box8:hover{
+    transform: translateY(-10px)
+    
+}
+
+
+
+/* Description */
+.box3 {
+    grid-area: b3;
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #cab7b7;
+}
+
+/* Project title */
+.box4 {
+    grid-area: b4;
+}
+
+/* Project boxes */
+.box5, .box6, .box7 {
+    background-color: rgb(26, 26, 26);
+    color: snow;
+    border-radius: 8px;
+    width: 120px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: fadeInUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+.box5 { grid-area: p1; : 0.2s; }
+.box6 { grid-area: p2; animation-delay: 0.4s; }
+.box7 { grid-area: p3; anaimation-delayimation-delay: 0.6s; }
+
+.box5:hover, .box6:hover, .box7:hover {
+    transform: translateY(-20px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Link styling */
+a {
+    color: snow;
+    text-decoration: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* 📱 Mobile responsive design */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "b1"
+            "b2"
+            "b3"
+            "b4"
+            "p1"
+            "p2"
+            "p3";
+    }
+
+    .box2 img {
+        width: 80%;
+        max-width: 300px;
+    }
+    
+
+    .box5, .box6, .box7 {
+        width: 80%;
+        max-width: 250px;
+        height: 60px;
+        font-size: 16px;
+    }
+}
