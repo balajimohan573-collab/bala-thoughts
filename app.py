@@ -27,7 +27,7 @@ def convert():
     # Save the uploaded file
     pptx.save(input_path)
 
-    # Simulate conversion by copying the file
+    # Simulate conversion by copying and renaming
     try:
         shutil.copy(input_path, output_path)
     except Exception as e:
